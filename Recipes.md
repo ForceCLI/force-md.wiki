@@ -15,3 +15,18 @@ $ force fetch -x /tmp/package.xml -d new
 # Merge the (Account field permissions from) new profiles into the existing profiles
 ls src/profiles/* | parallel 'force-md profile merge -s new/profiles/{/} {}'
 ```
+
+### Update Field-Level Security to Remove Access to All Fields From All Profiles
+```
+# Create a new temporary package.xml
+$ force-md package new /tmp/package.xml
+# Add the object and profile metadata that need to fetch to the package.xml
+$ force-md package add -t Profile -n '*' /tmp/package.xml
+$ force describe -t sobject | grep -Ev '__(ChangeEvent|Share|History)$' | parallel -P1 force-md package add -t CustomObject -n {} /tmp/package.xml
+# Retrieve the metadata
+$ force fetch -x /tmp/package.xml
+# Remove read and edit access from all fields
+$ force-md profile field-permissions list src/profiles/* | cut -f1 -d: | sort -u | parallel -P1 'force-md profile field-permissions edit --field {} --no-read --no-edit src/profiles/*'
+# Deploy the updated profiles
+$ force push src/profiles/*
+```
