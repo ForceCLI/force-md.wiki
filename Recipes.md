@@ -30,3 +30,11 @@ $ force-md profile field-permissions list src/profiles/* | cut -f1 -d: | sort -u
 # Deploy the updated profiles
 $ force push src/profiles/*
 ```
+
+### Delete Inactive Flow Versions
+```
+$ force query -f json "SELECT Status, FlowDefinitionView.ApiName, VersionNumber FROM FlowVersionView WHERE FlowDefinitionView.ApiName = 'My_Flow'" \
+| jq -r 'select(.Status == "Obsolete") | (.FlowDefinitionView.ApiName + "-" + (.VersionNumber|tostring))' \
+| parallel -P1 force-md package add -t Flow -n {} src/destructiveChanges.xml
+$ force push -i src/destructiveChanges.xml
+```
