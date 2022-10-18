@@ -33,6 +33,7 @@ $ force push src/profiles/*
 
 ### Delete Inactive Flow Versions
 ```
+$ force-md package new src/destructiveChanges.xml
 $ force query -f json "SELECT Status, FlowDefinitionView.ApiName, VersionNumber FROM FlowVersionView WHERE FlowDefinitionView.ApiName = 'My_Flow'" \
 | jq -r 'select(.Status == "Obsolete") | (.FlowDefinitionView.ApiName + "-" + (.VersionNumber|tostring))' \
 | parallel -P1 force-md package add -t Flow -n {} src/destructiveChanges.xml
