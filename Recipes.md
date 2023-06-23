@@ -39,3 +39,8 @@ $ ls src/flows/* | parallel "force query -f json \"SELECT Status, FlowDefinition
 | parallel -P1 force-md package add -t Flow -n {} src/destructiveChanges.xml
 $ force push -i src/destructiveChanges.xml
 ```
+
+### Add All Record Types To All Profiles
+```
+$ force-md objects recordtype list  src/objects/* | parallel -P1 'force-md profile recordtype add -r {} src/profiles/*'
+```
