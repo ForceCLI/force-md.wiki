@@ -44,3 +44,8 @@ $ force push -i src/destructiveChanges.xml
 ```
 $ force-md objects recordtype list  src/objects/* | parallel -P1 'force-md profile recordtype add -r {} src/profiles/*'
 ```
+
+### Show DLRS Configuration Details
+```
+$ force-md custommetadata table -i dlrs__AggregateOperation__c -i dlrs__AggregateResultField__c -i dlrs__ChildObject__c -i dlrs__RelationshipField__c -i dlrs__RelationshipCriteria__c -i dlrs__RelationshipCriteriaFields__c -i dlrs__ParentObject__c -i dlrs__FieldToAggregate__c sfdx/main/default/customMetadata/dlrs__LookupRollupSummary2.*
+```
