@@ -1,3 +1,5 @@
+Many of these examples use [GNU Parallel](https://www.gnu.org/software/parallel/) to perform many operations.  Some also use the [force cli](https://github.com/forcecli/force).
+
 ### Turn off field history tracking for all fields:
 ```
 $ force-md objects fields list -k src/objects/My_Object__c.object  | parallel -P1 force-md objects fields edit -K -f {} src/objects/My_Object.object
